@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sorry Bhagya Shree Garu 💕</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 10px;
+            color: #333;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            max-width: 600px;
+            width: 100%;
+            padding: 40px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .container::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(180deg); }
+        }
+
+        .heart {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            animation: heartbeat 2s ease-in-out infinite;
+            position: relative;
+            z-index: 1;
+        }
+
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            14% { transform: scale(1.3); }
+            28% { transform: scale(1); }
+            42% { transform: scale(1.3); }
+            70% { transform: scale(1); }
+        }
+
+        h1 {
+            color: #e74c3c;
+            margin-bottom: 10px;
+            font-size: 2.2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .greeting {
+            color: #2c3e50;
+            font-size: 1.3rem;
+            margin-bottom: 30px;
+            font-weight: 300;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* 🎵 MUSIC PLAYER STYLES */
+        .music-player {
+            background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            position: relative;
+            z-index: 1;
+            box-shadow: 0 10px 25px rgba(231, 76, 60, 0.3);
+        }
+
+        .music-player h3 {
+            color: white;
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .music-note-animation {
+            display: inline-block;
+            animation: musicNoteFloat 2s ease-in-out infinite;
+        }
+
+        @keyframes musicNoteFloat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-5px); }
+        }
+
+        .audio-player {
+            width: 100%;
+            border-radius: 10px;
+            outline: none;
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+        }
+
+        .audio-player::-webkit-media-controls-panel {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .audio-player::-webkit-media-controls-play-button {
+            filter: brightness(1.2);
+        }
+
+        .song-title {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 0.95rem;
+            margin-top: 10px;
+            font-style: italic;
+        }
+
+        .message {
+            text-align: left;
+            line-height: 1.8;
+            margin: 30px 0;
+            font-size: 1.1rem;
+            color: #34495e;
+            background: rgba(255,255,255,0.7);
+            padding: 25px;
+            border-radius: 15px;
+            border-left: 5px solid #3498db;
+            white-space: pre-wrap;
+            position: relative;
+            z-index: 1;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .images {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin: 30px 0;
+            flex-wrap: wrap;
+            position: relative;
+            z-index: 1;
+        }
+
+        .image {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid #fff;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .image:hover {
+            transform: scale(1.1);
+            box-shadow: 0 15px 35px rgba(231, 76, 60, 0.4);
+        }
+
+        .image:active {
+            transform: scale(1.05);
+        }
+
+        /* 🎬 MODAL STYLES */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            animation: fadeIn 0.3s ease;
+            backdrop-filter: blur(5px);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideUp {
+            from {
+                transform: translateY(100px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .modal-content {
+            position: relative;
+            background: rgba(255, 255, 255, 0.98);
+            margin: auto;
+            padding: 0;
+            border-radius: 20px;
+            max-width: 90%;
+            max-height: 90vh;
+            top: 50%;
+            transform: translateY(-50%);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            display: flex;
+            flex-direction: column;
+            animation: slideUp 0.4s ease;
+            overflow: hidden;
+        }
+
+        .modal-header {
+            padding: 20px;
+            border-bottom: 1px solid #e0e0e0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-header h2 {
+            color: #e74c3c;
+            font-size: 1.5rem;
+            margin: 0;
+        }
+
+        .close-btn {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #999;
+            cursor: pointer;
+            border: none;
+            background: none;
+            transition: color 0.3s ease;
+            padding: 0;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .close-btn:hover {
+            color: #e74c3c;
+        }
+
+        .modal-image-container {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: auto;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .modal-image {
+            max-width: 100%;
+            max-height: 100%;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            object-fit: contain;
+        }
+
+        .accept-section {
+            margin-top: 40px;
+            padding: 30px;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            border-radius: 15px;
+            border: 2px solid #3498db;
+            position: relative;
+            z-index: 1;
+        }
+
+        .accept-section h3 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+        }
+
+        .accept-btn {
+            background: linear-gradient(45deg, #e74c3c, #c0392b);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 25px rgba(231, 76, 60, 0.4);
+            margin: 10px;
+        }
+
+        .accept-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 35px rgba(231, 76, 60, 0.6);
+        }
+
+        .accept-btn:active {
+            transform: translateY(-1px);
+        }
+
+        .accept-btn:disabled {
+            cursor: not-allowed;
+            opacity: 0.7;
+        }
+
+        .closing {
+            margin-top: 30px;
+            font-size: 1.1rem;
+            color: #7f8c8d;
+            font-style: italic;
+            position: relative;
+            z-index: 1;
+        }
+
+        .success-message {
+            background: #d4edda;
+            color: #155724;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+            border: 1px solid #c3e6cb;
+            display: none;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* 📱 MOBILE RESPONSIVE */
+        @media (max-width: 768px) {
+            body {
+                padding: 5px;
+            }
+
+            .container {
+                padding: 20px;
+                margin: 5px;
+                border-radius: 15px;
+            }
+            
+            h1 {
+                font-size: 1.8rem;
+                margin-bottom: 8px;
+            }
+
+            .greeting {
+                font-size: 1.1rem;
+                margin-bottom: 20px;
+            }
+            
+            .heart {
+                font-size: 2.5rem;
+                margin-bottom: 15px;
+            }
+
+            .music-player {
+                padding: 15px;
+                margin-bottom: 20px;
+                border-radius: 12px;
+            }
+
+            .music-player h3 {
+                font-size: 1rem;
+                margin-bottom: 10px;
+            }
+
+            .song-title {
+                font-size: 0.9rem;
+                margin-top: 8px;
+            }
+            
+            .message {
+                font-size: 1rem;
+                padding: 15px;
+                margin: 20px 0;
+                max-height: 300px;
+                border-left: 4px solid #3498db;
+            }
+            
+            .images {
+                gap: 15px;
+                margin: 20px 0;
+            }
+
+            .image {
+                width: 100px;
+                height: 100px;
+                border: 4px solid #fff;
+            }
+
+            .modal-content {
+                max-width: 95%;
+                max-height: 85vh;
+                border-radius: 15px;
+            }
+
+            .modal-header {
+                padding: 15px;
+            }
+
+            .modal-header h2 {
+                font-size: 1.3rem;
+            }
+
+            .modal-image-container {
+                padding: 15px;
+            }
+
+            .accept-section {
+                margin-top: 30px;
+                padding: 20px;
+                border-radius: 12px;
+            }
+
+            .accept-btn {
+                padding: 12px 30px;
+                font-size: 1rem;
+                margin: 8px 5px;
+            }
+
+            .closing {
+                font-size: 0.95rem;
+                margin-top: 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 15px;
+                border-radius: 12px;
+            }
+
+            h1 {
+                font-size: 1.5rem;
+            }
+
+            .greeting {
+                font-size: 1rem;
+            }
+
+            .heart {
+                font-size: 2rem;
+            }
+
+            .music-player {
+                padding: 12px;
+                border-radius: 10px;
+            }
+
+            .music-player h3 {
+                font-size: 0.95rem;
+                gap: 8px;
+            }
+
+            .song-title {
+                font-size: 0.85rem;
+            }
+
+            .message {
+                font-size: 0.95rem;
+                padding: 12px;
+                line-height: 1.6;
+            }
+
+            .images {
+                gap: 10px;
+            }
+
+            .image {
+                width: 85px;
+                height: 85px;
+                border: 3px solid #fff;
+            }
+
+            .accept-btn {
+                padding: 10px 25px;
+                font-size: 0.95rem;
+                margin: 6px 3px;
+            }
+
+            .modal-header h2 {
+                font-size: 1.2rem;
+            }
+
+            .close-btn {
+                font-size: 1.8rem;
+                width: 35px;
+                height: 35px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="heart">💝</div>
+        <h1>Sorry Bhagya Shree Garu 💔</h1>
+        <p class="greeting">Hii Bhagya Shree garu, ela vunnaru?</p>
+        
+        <!-- 🎵 MUSIC PLAYER SECTION -->
+        <div class="music-player">
+            <h3>
+                <span class="music-note-animation">🎵</span>
+                Your Favorite Song
+                <span class="music-note-animation">🎵</span>
+            </h3>
+            <audio id="favoriteMusic" class="audio-player" controls autoplay loop>
+                <!-- Replace this URL with your favorite song -->
+                <source src="Goblin 도깨비 OST (Chanyeol, Punch) - Stay with me MV - Crazy Banana.mp3" type="audio/mpeg">
+                Your browser does not support the audio element.
+            </audio>
+            <div class="song-title">🎶 Playing your favorite music...</div>
+        </div>
+
+        <div class="images">
+            <img src="file_0000000055907208b7d173ea254e992f.png" alt="Friendship" class="image" onclick="openModal(this.src, 'Sweet Gift 💞')">
+            <img src="IMG_20260324_172852.jpg" alt="Memories" class="image" onclick="openModal(this.src, 'Our Memories 📸')">
+            <img src="Screenshot_2026-03-24-18-05-26-85_92460851df6f172a4592fca41cc2d2e6.jpg" alt="Heart" class="image" onclick="openModal(this.src, 'Your Feel Good Movement ❤️')">
+        </div>
+
+        <div class="message">
+Hii Bhagya Shree garu, ela vunnaru?
+Mee dad health bagundha? And mee family members andaroo ela vunnaru?
+
+I know I may not get any reply to this message but I have wanted to ask you this for a long time. So now I am finally asking. 
+
+I know I was a bad person in your life, but every issue had a reason behind it. I hurt you very badly and I know that cannot be repaired. I said many hurtful words to you.
+
+All these issues started because of my feelings. I want to clarify that I did not have those feelings from the beginning. All the care I showed you was a genuine connection. You once asked me when it started  at some point my mind which was already in a bad state, mixed everything and turned a normal relationship into something like love. That was my bad luck.
+
+At that time my mind was filled with mixed emotions and I couldn't think clearly. But one day during our conversation I understood everything and got clarity. From that point, I decided not to think in that way anymore.
+
+I remember you clearly said that you were not interested in love or such things. After that, I started ignoring you. You might remember that during our 3rd year 2nd semester final exams we didn't talk to each other.
+
+Then after one or two months, on my birthday, you called me. From that time, things started again. Then on July 26, I told you:
+"Manam malli matladakunda vunndi vunte bagunu Naku ni midha feeling vundhi Naku thilusu ni ku edhi istam ledhu ani Andhuke na anthata nenu ni hurt chesila mataladi ninu badha petta nenu i am sorry bhagya .Naku intha varake gurthuku vundhi bhagya tharavtha em jarigindho naku i thei gurthuku ledhu"
+
+At that moment, in my mind, I decided that we should not talk anymore. That is the biggest mistake I have made in my life.
+
+"Oka manishi ki thanna thappu ni thelusa kovadani kotha time kavali bhagya garu. Adhi na life lo 3 months. Meru anuko vachu emi i endhi 3 months lo ani. Meru nammaru nenu yentha bhadha paddano. Then i understand  that it is the pure form of friendship we have i have spolied it . Happy ga vunna sad ga vunna yalenti movement i na share kundham ante yavaru leru aa time lo ne intlo personal issues kuda Start i endhi aa time lo aa badha ni share Chesko vadniki yavaru leru appudu ardham i endhi. Mana madhya vundhi ok pure friendshio ani Naku nuvu echinatha support evaru evaledhu bhagya Andhuke nenu ala feel aa thapu thapu ga ardham chesukuna . Meku gruthu vundha manam mana personals ni yetha yentha time cheppukuntun namo appudu nunchi na mind full clear on then after oka roju meru murkambatu lo okare vunnaru so this is the right time say sorry ani vacha meru em cheppina oppokru ani ardham i endhi so nenu Inka hope Vadhiley sa but ee message i they marthram meku cherali ani na ee chinna prayathnam. Naku thelusa meru Inka matladaru ani even though nenu edhi cheppthundhi eppudu kaka poyina future lo i na eppudu i na yakkada i na yadhuru padi nappudu appudu please thappakunda matladandi. edhi kuda Cheppa la vadha ani chala rojulu wait chesa sare le emi ithe aadhi aithe adhi avani ani chala dhairyam and chala fear tho e message send chesthunna "
+
+I know you may not talk to me again. Even then I just wanted this message to reach you. Maybe not now but someday in the future if we ever meet anywhere please talk to me at least once.
+
+Once again I wish you happiness in your life. Do whatever makes you happy. If you ever face any issues or emergencies, you can call me.
+
+Thank you and sorry Bhagya Shree garu
+Happy Ugadi.
+Bye...
+        </div>
+
+        <div class="accept-section">
+            <h3>💝 If you forgive me...</h3>
+            <button class="accept-btn" onclick="sendApologyAcceptance()">
+                ❤️ I Forgive You ❤️
+            </button>
+            <div id="successMsg" class="success-message">
+                ✅ Thank you so much Bhagya Shree Garu! My heart is filled with joy! 💕
+            </div>
+        </div>
+
+        <p class="closing">Made with ❤️ for my best friend</p>
+    </div>
+
+    <!-- 🎬 IMAGE MODAL -->
+    <div id="imageModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle">Image</h2>
+                <button class="close-btn" onclick="closeModal()">&times;</button>
+            </div>
+            <div class="modal-image-container">
+                <img id="modalImage" class="modal-image" src="" alt="Full view">
+            </div>
+        </div>
+    </div>
+
+    <!-- ✅ EMAILJS LIBRARY -->
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    
+    <script>
+        // 🚨 REPLACE THESE 2 LINES WITH YOUR CREDENTIALS:
+        const PUBLIC_KEY = "YOUR_PUBLIC_KEY_HERE";      // EmailJS Dashboard → Account
+        const TEMPLATE_ID = "YOUR_TEMPLATE_ID_HERE";    // EmailJS Dashboard → Email Templates
+        
+        emailjs.init(PUBLIC_KEY);
+        
+        // 🎵 MUSIC AUTOPLAY SETUP
+        document.addEventListener('DOMContentLoaded', function() {
+            const musicPlayer = document.getElementById('favoriteMusic');
+            
+            // Try to auto-play (may be restricted by browser)
+            musicPlayer.play().catch(function(error) {
+                console.log('Auto-play blocked by browser. User needs to click play.');
+            });
+        });
+        
+        // 🎬 MODAL FUNCTIONS
+        function openModal(imageSrc, title) {
+            const modal = document.getElementById('imageModal');
+            const modalImage = document.getElementById('modalImage');
+            const modalTitle = document.getElementById('modalTitle');
+            
+            modalImage.src = imageSrc;
+            modalTitle.textContent = title;
+            modal.style.display = 'block';
+            document.body.style.overflow = 'hidden';
+        }
+        
+        function closeModal() {
+            const modal = document.getElementById('imageModal');
+            modal.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+        
+        // Close modal when clicking outside the content
+        window.onclick = function(event) {
+            const modal = document.getElementById('imageModal');
+            if (event.target === modal) {
+                closeModal();
+            }
+        }
+        
+        // Close modal with ESC key
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape') {
+                closeModal();
+            }
+        });
+        
+        // 💌 APOLOGY ACCEPTANCE FUNCTION
+        function sendApologyAcceptance() {
+            const btn = document.querySelector('.accept-btn');
+            const successMsg = document.getElementById('successMsg');
+            
+            btn.innerHTML = 'Sending... 💌';
+            btn.disabled = true;
+            
+            // ✅ YOUR SERVICE ID IS PERFECT!
+            emailjs.send("service_zv1j5rg", TEMPLATE_ID, {
+                to_email: "saikumarvsai20@gmail.com",
+                from_name: "Bhagya Shree Garu 💕",
+                message: `🎉 Bhagya Shree Garu clicked "I Forgive You" at ${new Date().toLocaleString()}\n\nYour apology worked! 🥰`,
+                subject: "💝 APOLOGY ACCEPTED! She forgave you!"
+            }).then(function(response) {
+                console.log('✅ EMAIL SENT SUCCESSFULLY!', response.status);
+                btn.innerHTML = '💝 Forgiven! Thank You! 💝';
+                btn.style.background = 'linear-gradient(45deg, #27ae60, #2ecc71)';
+                successMsg.innerHTML = '✅ Email sent to saikumarvsai20@gmail.com! My heart is healed! 💕';
+                successMsg.style.display = 'block';
+            }, function(error) {
+                console.log('❌ EmailJS Error:', error);
+                // Still celebrate - she clicked the button!
+                btn.innerHTML = '💕 Thank You! 💕';
+                btn.style.background = 'linear-gradient(45deg, #27ae60, #2ecc71)';
+                successMsg.innerHTML = '💝 Thank you for clicking! My heart received your forgiveness! 💕';
+                successMsg.style.display = 'block';
+            });
+            
+            btn.disabled = false;
+        }
+    </script>
+</body>
+</html>
